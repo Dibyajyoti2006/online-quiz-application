@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Quiz</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+        }
+
+        .box {
+            background: white;
+            max-width: 520px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: #5b5bd6;
+        }
+
+        #info {
+            display: flex;
+            justify-content: space-between;
+            color: #555;
+            font-weight: bold;
+        }
+
+        #question {
+            font-size: 20px;
+            margin: 20px 0;
+            color: #222;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            font-size: 16px;
+            cursor: pointer;
+            background: #eef0ff;
+            border: 2px solid #c7cbff;
+            border-radius: 10px;
+        }
+
+        .option:hover {
+            background: #dde1ff;
+        }
+
+        .correct {
+            background: #2ecc71 !important;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .wrong {
+            background: #e74c3c !important;
+            color: white;
+            border-color: #c0392b;
+        }
+
+        #next {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 22px;
+            color: #5b5bd6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>JavaScript Quiz</h2>
+
+        <div id="info">
+            <span id="count"></span>
+            <span id="score"></span>
+        </div>
+
+        <p id="question"></p>
+
+        <div id="options"></div>
+
+        <button id="next">Next</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+        var questions = [
+            { q: "Who created JavaScript?", options: ["Brendan Eich", "Linus Torvalds", "James Gosling"], answer: 0 },
+            { q: "What does CSS do?", options: ["Manage databases", "Style web pages", "Run servers"], answer: 1 },
+            { q: "Which is NOT a variable keyword?", options: ["let", "const", "int"], answer: 2 },
+            { q: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Text Machine Language", "Home Tool Markup Language"], answer: 0 },
+            { q: "Which symbol is used for comments in JavaScript?", options: ["//", "##", "<!-- -->"], answer: 0 },
+            { q: "Which method prints something in the browser console?", options: ["print()", "console.log()", "echo()"], answer: 1 },
+            { q: "What is the result of 5 + '5' in JavaScript?", options: ["10", "55", "Error"], answer: 1 },
+            { q: "Which keyword is used to create a function?", options: ["function", "def", "fun"], answer: 0 },
+            { q: "Which tag is used to add JavaScript in HTML?", options: ["<js>", "<script>", "<code>"], answer: 1 },
+            { q: "Which operator checks both value and type?", options: ["==", "=", "==="], answer: 2 }
+        ];    
+
+        var current = 0;
+        var score = 0;
+        var answered = false;
+
+        function showQuestion() {
+            answered = false;
+
+            var q = questions[current];
+
+            document.getElementById("count").innerText =
+                "Question " + (current + 1) + " of " + questions.length;
+
+            document.getElementById("score").innerText =
+                "Score: " + score;
+
+            document.getElementById("question").innerText = q.q;
+
+            document.getElementById("options").innerHTML = "";
+
+            document.getElementById("next").style.display = "none";
+
+            for (var i = 0; i < q.options.length; i++) {
+                var btn = document.createElement("button");
+
+                btn.innerText = q.options[i];
+                btn.className = "option";
+                btn.setAttribute("data-index", i);
+                btn.onclick = checkAnswer;
+
+                document.getElementById("options").appendChild(btn);
+            }
+        }
+
+        function checkAnswer(event) {
+            if (answered) return;
+
+            answered = true;
+
+            var chosen = Number(event.target.getAttribute("data-index"));
+            var correct = questions[current].answer;
+
+            var buttons = document.getElementsByClassName("option");
+
+            buttons[correct].classList.add("correct");
+
+            if (chosen === correct) {
+                score = score + 1;
+            } else {
+                event.target.classList.add("wrong");
+            }
+
+            document.getElementById("score").innerText = "Score: " + score;
+
+            document.getElementById("next").style.display = "block";
+        }
+
+        document.getElementById("next").onclick = function () {
+            current++;
+
+            if (current < questions.length) {
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        };
+
+        function finishQuiz() {
+            document.getElementById("count").innerText = "";
+
+            document.getElementById("question").innerText = "Quiz finished!";
+
+            document.getElementById("options").innerHTML = "";
+
+            document.getElementById("next").style.display = "none";
+
+            document.getElementById("result").innerHTML =
+                "Your score: " + score + " / " + questions.length +
+                "<br><br><button class='option' onclick='location.reload()'>Play Again</button>";
+        }
+
+        showQuestion();
+    </script>
+
+</body>
+</html>
